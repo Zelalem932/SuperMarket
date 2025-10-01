@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermarket</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+  <!-- Header Section -->
+<header class="header">
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo">
+            <a href="#">SuperMarket</a>
+        </div>
+        <!-- Navigation Links -->
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about us">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#deals">Deals</a></li>
+            </ul>
+        </nav>
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" placeholder="Search products..." />
+            <button type="submit">&#x1F50D;</button>
+        </div>
+        <!-- Cart Icon -->
+        <div class="cart">
+            <a href="#cart">Shop&#x1F6D2;</a>
+        </div>
+        <!-- Mobile Menu Icon -->
+        <div class="menu-icon" onclick="toggleMenu()">&#x2630;</div>
+    </div>
+</header>
+<script>
+    // JavaScript to toggle the mobile menu
+    function toggleMenu() {
+        document.querySelector('.navbar').classList.toggle('active');
+    }
+</script>
+    <!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Freshness You Can Trust</h1>
+        <p>&#x1F6D2;Your one-stop shop for all your daily needs.</p>
+        <a href="#" class="button">Shop Now</a>
+    </div>
+</section>
+
+
+
+
+<!-- Categories Section -->
+<section class="categories">
+    <h2>Shop by Category</h2>
+    <div class="category-container">
+        <div class="category">
+            <img src="fruits-vegetables.png" alt="Fruits & Vegetables">
+            <h3>Fruits & Vegetables</h3>
+        </div>
+        <div class="category">
+            <img src="dairy-products.png" alt="Dairy Products">
+            <h3>Dairy Products</h3>
+        </div>
+        <div class="category">
+            <img src="beverages.png" alt="Beverages">
+            <h3>Beverages</h3>
+        </div>
+        <div class="category">
+            <img src="snacks.png" alt="Snacks">
+            <h3>Snacks</h3>
+        </div>
+        <div class="category">
+            <img src="bakery.png" alt="Bakery">
+            <h3>Bakery</h3>
+        </div>
+        <div class="category">
+            <img src="meat.png" alt="Household">
+            <h3>Meat</h3>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+<!-- Featured Products/Deals Section -->
+<section class="featured-products">
+    <h2>Featured Products</h2>
+    <div class="carousel">
+        <!-- Product 1 -->
+        <div class="product">
+            <img src="product1.png" alt="Product 1">
+            <h3>Fresh Apples</h3>
+            <p>$3.99 / lb</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product">
+            <img src="product2.png" alt="Product 2">
+            <h3>Organic Milk</h3>
+            <p>$2.49 / qt</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product">
+            <img src="product3.png" alt="Product 3">
+            <h3>Chocolate brownie</h3>
+            <p>$1.99</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product">
+            <img src="product4.png" alt="Product 4">
+            <h3>Fresh Orange Juice</h3>
+            <p>$4.49 / 32 oz</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+    
+</section>
+
+
+
+
+
+
+<!-- Seasonal and Special Sections -->
+<section class="seasonal-specials">
+    <h2>Seasonal Specials</h2>
+    
+    <!-- Seasonal Banner -->
+    <div class="seasonal-banner">
+        <img src="seasonal-offer.png" alt="Seasonal Offer">
+        <div class="banner-text">
+            <h3>Fall Harvest Sale</h3>
+            <p>Enjoy up to 50% off on selected produce!</p>
+            <a href="#" class="button">Shop Now</a>
+        </div>
+    </div>
+    
+    <!-- Special Deals with Countdown Timer -->
+    <div class="special-deal">
+        <h3>Limited-Time Offer</h3>
+        <p>Get 50% off for a limited time only!</p>
+        <div class="countdown" id="countdown">
+            <span id="days">00</span> Day
+            <span id="hours">00</span> Hou
+            <span id="minutes">00</span> Min
+            <span id="seconds">00</span> Sec
+        </div>
+        <a href="#" class="button">Shop Now</a>
+    </div>
+<script>
+    // Countdown Timer
+const countdown = document.getElementById("countdown");
+const targetDate = new Date("2024-12-31T23:59:59").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 120 * 120 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerText = days.toString().padStart(2, '0');
+    document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+    document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+    document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+    if (distance < 0) {
+        countdown.innerHTML = "Expired";
+    }
+}
+
+// Update every second
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</section>
+
+
+
+
+
+
+
+
+<!-- Delivery & Pickup Information Section -->
+<section class="delivery-pickup-info">
+    <h2>Delivery & Pickup Information</h2>
+    
+    <!-- Delivery Information -->
+     <div class="delivery">
+    <div class="info-card">
+        <h3>Home Delivery</h3>
+        <p>Convenient delivery directly to your door. Available daily from 8 AM to 8 PM.</p>
+        <ul>
+            <li>Estimated Delivery Time: 1-3 hours</li>
+            <li>Minimum Order: $20</li>
+            <li>Delivery Fee: $5.99 (Free for orders over $50)</li>
+        </ul>
+    </div>
+
+    <!-- Pickup Information -->
+    <div class="info-card">
+        <h3>Store Pickup</h3>
+        <p>Order online and pick up in-store at your convenience. No minimum order required.</p>
+        <ul>
+            <li>Pickup Times: 8 AM to 10 PM</li>
+            <li>Pickup Locations: Main Entrance, Side Entrance</li>
+            <li>Contactless Pickup Available</li>
+        </ul>
+    </div>
+</section>
+
+
+
+
+
+
+<!-- Testimonials/Reviews Section -->
+<section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-container">
+        <!-- Testimonial 1 -->
+        <div class="testimonial">
+            <p>"I love the variety of fresh produce available! The delivery service is always on time."</p>
+            <h3>John Doe <br>  &#9733;&#9733;&#9733;&#9733;&#9734;</h3>
+          
+            
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial">
+            <p>"Great prices and excellent customer service! Highly recommend."</p>
+            <h3>Jane Smith
+            <br>  &#9733;&#9733;&#9733;&#9733;&#9733;</h3>
+            
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial">
+            <p>"Easy online ordering and quick pickup! Will definitely order again."</p>
+            <h3>Emily Johnson
+            <br>  &#9733;&#9733;&#9733;&#9733;&#9733;</h3>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="testimonial">
+            <p>"The best grocery store in town! Their seasonal deals are unbeatable."</p>
+            <h3>Michael Brown  <br>  &#9733;&#9733;&#9733;&#9733;&#9734;</h3>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+<!-- Newsletter Signup Section -->
+<section class="newsletter">
+    <h2>Stay Updated!</h2>
+    <p>Sign up for our newsletter and get the latest deals and updates straight to your inbox.</p>
+    <form class="newsletter-form">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe &#128276;</button>
+    </form>
+</section>
+
+
+
+
+
+
+<!-- Footer Section -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#deals">Deals</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-social">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class='bx bxl-facebook-circle'></i></a>
+                <a href="#" aria-label="Twitter"><i class='bx bxl-twitter' ></i></a>
+                <a href="#" aria-label="Instagram"><i class='bx bxl-instagram' ></i></a>
+                <a href="#" aria-label="LinkedIn"><i class='bx bxl-linkedin' ></i></a>
+            </div>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p>Email: <a href="mailto:info@yourmarket.com">info@yourmarket.com</a></p>
+            <p>Phone: <a href="tel:+251 994942373">+251 994942373</a></p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2024 Your ZBY-Web. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+
+
+</body>
+</html>
